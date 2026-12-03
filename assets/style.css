@@ -134,3 +134,38 @@ input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px 
   .hero { padding: 32px 0 40px; }
   main section { padding: 28px 0; }
 }
+
+/* Staff / organisation structure page */
+.org-logos { display: flex; justify-content: center; gap: 28px; margin: 0 0 8px; }
+.org-logos img { width: 92px; height: 92px; object-fit: contain; border-radius: 50%; background: #fff; }
+.org-lead { display: flex; flex-direction: column; align-items: center; }
+.org-lead .line { width: 2px; height: 22px; background: var(--accent); }
+.person { display: flex; flex-direction: column; align-items: center; text-align: center; width: 170px; }
+.person img, .person .ph {
+  width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: #dde3e8;
+  border: 4px solid #fff; box-shadow: 0 0 0 1px var(--line), 0 3px 10px rgba(11, 61, 92, .12);
+  position: relative; z-index: 1;
+}
+.person .tag {
+  margin-top: -12px; padding: 16px 10px 10px; width: 100%;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.person .name { font-weight: 700; font-size: .95rem; line-height: 1.3; }
+.person .role { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.person.big { width: 220px; }
+.person.big img { width: 124px; height: 124px; }
+.person.big .tag { background: var(--brand); border-color: var(--brand); color: #fff; }
+.person.big .role { color: #d6e6f2; }
+.person.sm { width: 140px; }
+.person.sm img, .person.sm .ph { width: 80px; height: 80px; }
+.person.sm .name { font-size: .88rem; }
+.person.vacant .ph { display: grid; place-items: center; border: 2px dashed #b8c3cd; box-shadow: none; font-size: .7rem; font-weight: 700; color: var(--muted); letter-spacing: .06em; }
+.divisions { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 16px; align-items: start; }
+.division h2 { text-align: center; color: var(--brand); }
+.division h2::after { content: ""; display: block; width: 44px; height: 3px; background: var(--accent); border-radius: 2px; margin: 8px auto 0; }
+.tier { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px; position: relative; }
+.tier + .tier::before { content: ""; position: absolute; top: -19px; left: 50%; width: 2px; height: 14px; background: var(--line); }
+.tier.stack { flex-direction: column; align-items: center; }
+.tier-label { width: 100%; text-align: center; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); font-weight: 600; margin-bottom: -4px; }
+@media (max-width: 900px) { .divisions { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .person.sm { width: 44%; } .org-logos img { width: 70px; height: 70px; } }
