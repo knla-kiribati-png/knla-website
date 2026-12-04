@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archives Staff Portal – Kiribati National Library and Archives</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand-row">
+        <img class="logo" src="../../assets/moe-logo.png" alt="Ministry of Education, Republic of Kiribati">
+        <a class="brand" href="../../">Kiribati National Library and Archives<small>Ministry of Education</small></a>
+        <img class="logo" src="../../assets/knla-logo.png" alt="Kiribati National Library and Archives logo">
+      </div>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../library/">Library</a>
+        <a href="../" aria-current="page">Archives</a>
+        <a href="../../staff/">Staff</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero small">
+    <div class="wrap portal-hero">
+      <div>
+        <h1>Archives Staff Portal</h1>
+        <p>For authorised KNLA staff only. Sign in with your Ministry of Education Google account.</p>
+      </div>
+      <div class="who" id="who" hidden>
+        <span id="who-name"></span>
+        <span class="badge ok" id="who-role"></span>
+        <button class="btn-link light" id="sign-out" type="button">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Sign in -->
+    <section id="signin-view">
+      <div class="wrap">
+        <div class="card signin-card">
+          <h2>Staff sign-in</h2>
+          <p class="lead">Use your <strong>@moe.gov.ki</strong> Google account. Only staff approved by the KNLA administrator can enter.</p>
+          <div id="gsi-button"></div>
+          <p class="notice" id="signin-msg" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- App -->
+    <section id="app-view" hidden>
+      <div class="wrap">
+        <nav class="tabs" id="tabs" role="tablist"></nav>
+
+        <!-- RECORDS -->
+        <div class="tab-panel" data-panel="records">
+          <div class="search-bar">
+            <input type="search" id="r-q" placeholder="Search reference no., title, creator, island, year, text…" aria-label="Search records">
+            <select id="r-island" aria-label="Island"><option value="">All islands</option></select>
+            <select id="r-category" aria-label="Category"><option value="">All categories</option></select>
+            <input type="text" id="r-year" class="year" placeholder="Year" inputmode="numeric" aria-label="Year">
+            <select id="r-access" aria-label="Access">
+              <option value="">Open &amp; restricted</option><option>Open</option><option>Restricted</option>
+            </select>
+            <button class="btn" id="r-search" type="button">Search</button>
+            <button class="btn secondary" id="r-new" type="button" data-min-role="Archivist">+ New record</button>
+          </div>
+          <p class="result-count" id="r-count"></p>
+          <div class="results" id="r-results"></div>
+        </div>
+
+        <!-- UPLOAD -->
+        <div class="tab-panel" data-panel="upload" hidden>
+          <div class="card">
+            <h2>Upload scanned documents</h2>
+            <p class="lead">Each file is stored in the private KNLA Archives Shared Drive under
+              <em>Year / Island / Category / Reference no.</em> and linked to its archival record.</p>
+            <form id="u-form" class="form-grid">
+              <label>Archive reference no. *
+                <input id="u-ref" list="u-ref-list" required autocomplete="off" placeholder="e.g. LM/ABA/1952/014">
+                <datalist id="u-ref-list"></datalist>
+                <small id="u-ref-info" class="hint"></small>
+              </label>
+              <label>Year<input id="u-year" inputmode="numeric" placeholder="e.g. 1952"></label>
+              <label>Island<select id="u-island"><option value="">— choose —</option></select></label>
+              <label>Category<select id="u-category"><option value="">— choose —</option></select></label>
+              <label class="wide">Files (PDF, JPG, PNG or TIFF) *
+                <input id="u-files" type="file" accept="application/pdf,image/jpeg,image/png,image/tiff" multiple required>
+                <small class="hint" id="u-max"></small>
+              </label>
+              <label class="check wide"><input type="checkbox" id="u-conf"> Confidential – only Archivists and Admins can open these files</label>
+              <div class="wide"><button class="btn" type="submit" id="u-submit">Upload</button></div>
+            </form>
+          </div>
+          <div id="u-queue" class="queue"></div>
+        </div>
+
+        <!-- AUDIT -->
+        <div class="tab-panel" data-panel="audit" hidden>
+          <div class="search-bar">
+            <input type="search" id="a-q" placeholder="Filter by e-mail, action, reference…" aria-label="Filter audit log">
+            <button class="btn" id="a-load" type="button">Refresh</button>
+          </div>
+          <div class="table-scroll"><table class="compact"><thead><tr>
+            <th>When</th><th>Staff</th><th>Role</th><th>Action</th><th>Reference</th><th>Detail</th><th>Result</th>
+          </tr></thead><tbody id="a-rows"></tbody></table></div>
+        </div>
+
+        <!-- STAFF ACCESS -->
+        <div class="tab-panel" data-panel="staff" hidden>
+          <div class="card">
+            <h2>Add or change staff access</h2>
+            <form id="s-form" class="form-grid">
+              <label>E-mail *<input id="s-email" type="email" required placeholder="name@moe.gov.ki"></label>
+              <label>Name<input id="s-name"></label>
+              <label>Role<select id="s-role"><option>Viewer</option><option>Archivist</option><option>Admin</option></select></label>
+              <label class="check"><input type="checkbox" id="s-active" checked> Active</label>
+              <div class="wide"><button class="btn" type="submit">Save</button></div>
+            </form>
+            <p class="hint"><strong>Viewer</strong>: search and preview open documents. <strong>Archivist</strong>: also upload, edit records, open confidential files, download and print. <strong>Admin</strong>: everything, plus staff access, audit log and settings.</p>
+          </div>
+          <div class="table-scroll"><table class="compact"><thead><tr>
+            <th>E-mail</th><th>Name</th><th>Role</th><th>Active</th><th>Last sign-in</th><th></th>
+          </tr></thead><tbody id="s-rows"></tbody></table></div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="tab-panel" data-panel="settings" hidden>
+          <div id="st-body"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Record / edit / preview dialogs -->
+  <dialog id="dlg" class="dlg"><div id="dlg-body"></div></dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Kiribati National Library and Archives, Ministry of Education</span>
+      <span>Every action in this portal is recorded.</span>
+    </div>
+  </footer>
+
+  <script src="../../assets/config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="../../assets/staff-portal.js"></script>
+</body>
+</html>

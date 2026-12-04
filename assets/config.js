@@ -9,5 +9,13 @@
 // =============================================================
 
 window.KNLA_CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbxl9OsjGxQ_6kSkqOZLbdHLlLkvlfqsunavTOMlFPZ82jQBrpYcE-ESqAGKKCah5X66/exec"
+  // Public catalogue API (and, after the upgrade, the staff API too)
+  API_URL: "https://script.google.com/macros/s/AKfycbxl9OsjGxQ_6kSkqOZLbdHLlLkvlfqsunavTOMlFPZ82jQBrpYcE-ESqAGKKCah5X66/exec",
+
+  // ---- Archives staff portal (archives/staff/) ----
+  // Leave STAFF_API_URL empty to use the same Apps Script deployment as API_URL.
+  STAFF_API_URL: "",
+  // Web OAuth client ID from Google Cloud Console (this is public, not a secret).
+  GOOGLE_CLIENT_ID: "",
+  WORKSPACE_DOMAIN: "moe.gov.ki"
 };

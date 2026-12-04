@@ -79,7 +79,9 @@
             <h3>Library rules</h3>
             <ul>
               <li><span class="edit">[EDIT]</span> Members may borrow up to 3 items at a time.</li>
-              <li><span class="edit">[EDIT]</span> Loan period is 2 weeks; items can be renewed once.</li>
+              <li>Books are lent for 2 weeks. Late returns are charged 50 cents per book per day.</li>
+              <li>Lost books must be paid for at the full replacement cost.</li>
+              <li>Members are responsible for any penalty for not following library regulations.</li>
               <li><span class="edit">[EDIT]</span> Reference and rare items may not leave the library.</li>
               <li><span class="edit">[EDIT]</span> Please keep noise low and no food near the collections.</li>
             </ul>
@@ -88,13 +90,13 @@
         <h3 style="margin-top:24px">Fees</h3>
         <div class="table-scroll">
           <table>
-            <thead><tr><th>Item</th><th>Fee (AUD)</th><th>Notes</th></tr></thead>
+            <thead><tr><th>Item</th><th>Fee</th><th>Notes</th></tr></thead>
             <tbody>
-              <tr><td>Adult membership (1 year)</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-              <tr><td>Student membership (1 year)</td><td><span class="edit">[EDIT]</span></td><td>Student ID required</td></tr>
-              <tr><td>Late return (per item, per day)</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
+              <tr><td>Adult membership (1 year)</td><td>$5.60</td><td></td></tr>
+              <tr><td>Student or kid membership (1 year)</td><td>$3.40</td><td></td></tr>
+              <tr><td>Late return (per book, per day)</td><td>$0.50</td><td>After the 2-week loan period</td></tr>
               <tr><td>Photocopying / printing (per page)</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-              <tr><td>Lost or damaged item</td><td><span class="edit">[EDIT]</span></td><td>Replacement cost</td></tr>
+              <tr><td>Lost book</td><td>Full replacement cost</td><td></td></tr>
             </tbody>
           </table>
         </div>
@@ -105,15 +107,88 @@
     <section id="membership">
       <div class="wrap">
         <h2>Membership</h2>
-        <div class="card">
-          <p>Become a member to borrow books. The process:</p>
-          <ol>
-            <li>Fill in the membership form.</li>
-            <li>Pay the membership fee.</li>
-            <li>Receive your receipt by email.</li>
-            <li>Your membership is approved and you can start borrowing.</li>
-          </ol>
-          <p class="notice">Online membership applications are coming soon. For now, please apply in person at the library counter.</p>
+        <div class="grid two">
+          <div class="card">
+            <h3>Who can join and fees</h3>
+            <table class="hours">
+              <tr><th>Adult</th><td>$5.60 a year</td></tr>
+              <tr><th>Student</th><td>$3.40 a year</td></tr>
+              <tr><th>Kid</th><td>$3.40 a year</td></tr>
+            </table>
+            <p>Parents or guardians fill in the form for children from kindergarten up to Class 4.</p>
+          </div>
+          <div class="card">
+            <h3>How to join</h3>
+            <ol>
+              <li>Fill in the online application below (or a paper form at the library counter).</li>
+              <li>You get an application number. If you give an e-mail address, it is also e-mailed to you.</li>
+              <li>Visit the library counter with your application number, your <strong>birth certificate</strong> (the original can be collected after staff have viewed it) and the membership fee.</li>
+              <li>Staff give you a receipt and your membership ID, and you can start borrowing.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Online membership application</h3>
+          <form id="mem-form" class="form-grid" novalidate>
+            <label>First name *<input name="firstName" required autocomplete="given-name"></label>
+            <label>Surname *<input name="surname" required autocomplete="family-name"></label>
+            <label>Category *
+              <select name="category" required>
+                <option value="">— choose —</option>
+                <option value="Adult">Adult – $5.60 a year</option>
+                <option value="Student">Student – $3.40 a year</option>
+                <option value="Kid">Kid – $3.40 a year</option>
+              </select>
+            </label>
+            <label>Gender *
+              <select name="gender" required><option value="">— choose —</option><option>Female</option><option>Male</option><option>Other</option></select>
+            </label>
+            <label class="wide" id="mem-guardian" hidden>Parent or guardian name * <small class="hint">(filling in on behalf of the child)</small><input name="guardianName"></label>
+
+            <fieldset class="wide">
+              <legend>Contact addresses * <small class="hint">– fill in at least two</small></legend>
+              <div class="form-grid inner">
+                <label>Home<textarea name="homeAddress" rows="2"></textarea></label>
+                <label>Work place<textarea name="workAddress" rows="2"></textarea></label>
+                <label>School<textarea name="schoolAddress" rows="2"></textarea></label>
+              </div>
+            </fieldset>
+
+            <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+            <label>Mobile<input name="mobile" type="tel" autocomplete="tel"></label>
+            <label>Official phone<input name="officialPhone" type="tel"></label>
+            <label>School phone<input name="schoolPhone" type="tel"></label>
+            <p class="hint wide">Give at least a mobile number or an e-mail address.</p>
+
+            <fieldset class="wide">
+              <legend>Borrowing history</legend>
+              <div class="q">
+                <span>1. Is this your first time joining the library? *</span>
+                <label class="check"><input type="radio" name="firstTime" value="Yes"> Yes</label>
+                <label class="check"><input type="radio" name="firstTime" value="No"> No</label>
+                <label class="inline" id="mem-prev" hidden>Which year did you last join?<input name="previousYear" inputmode="numeric" maxlength="4"></label>
+              </div>
+              <div class="q">
+                <span>2. Do you have any library books you did not return? *</span>
+                <label class="check"><input type="radio" name="unreturnedBooks" value="Yes"> Yes</label>
+                <label class="check"><input type="radio" name="unreturnedBooks" value="No"> No</label>
+                <small class="hint" id="mem-unret" hidden>You will need to pay the replacement cost when you visit.</small>
+              </div>
+              <label class="check"><input type="checkbox" name="agreePenalty"> 3. I will be responsible for any penalty if I do not follow the library regulations. *</label>
+              <label class="check"><input type="checkbox" name="agreeLateFee"> 4. I agree to pay 50 cents per day for each book not returned after two weeks. *</label>
+              <label class="check"><input type="checkbox" name="agreeReplacement"> 5. I will pay the full replacement cost if I lose a book. *</label>
+              <label class="check"><input type="checkbox" name="birthCertificate"> 6. I will bring my birth certificate to the library (the original can be collected after staff have viewed it). *</label>
+            </fieldset>
+
+            <label class="check wide"><input type="checkbox" name="declaration"> 8. I have read and agree to abide by the National Library rules for members, and hereby apply for membership. *</label>
+            <label>Printed name (as your signature) *<input name="printedName" required></label>
+            <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+
+            <p class="notice wide" id="mem-msg" hidden></p>
+            <div class="wide"><button class="btn" type="submit" id="mem-submit">Submit application</button></div>
+          </form>
+          <div id="mem-done" hidden></div>
         </div>
       </div>
     </section>
@@ -161,6 +236,7 @@
 
   <script src="../assets/config.js"></script>
   <script src="../assets/search.js"></script>
+  <script src="../assets/membership.js"></script>
   <script>
     KNLA.initSearch({
       root: document.getElementById("catalogue-search"),

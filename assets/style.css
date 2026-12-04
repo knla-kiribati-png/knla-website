@@ -237,3 +237,16 @@ table.hours tr:last-child th, table.hours tr:last-child td { border-bottom: 0; }
 .callout { background: var(--ok-soft); color: #14532d; border-left: 4px solid var(--ok); border-radius: 8px; padding: 10px 14px; font-size: .93rem; }
 .grid.visit { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 700px) { .grid.visit { grid-template-columns: 1fr; } }
+
+/* Membership form */
+fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 14px; margin: 0; display: grid; gap: 10px; }
+legend { font-weight: 600; padding: 0 6px; font-size: .95rem; }
+.form-grid.inner { margin-top: 0; }
+.q { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: .93rem; }
+.q > span { flex: 1 1 100%; }
+.form-grid label.inline { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+.form-grid label.inline input { width: 90px; }
+.form-grid label.check input { flex: 0 0 auto; margin-top: 2px; }
+.form-grid label.check { align-items: flex-start; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.appno { font-size: 1.2rem; color: var(--brand); letter-spacing: .03em; }

@@ -74,3 +74,78 @@ The search works right away using the sample data.
 
 - Bookmarks are saved in each visitor's own browser (no login needed).
 - Never put personal data (members, requests, payments) in the `Catalogue` or `Archives` tabs or in this GitHub repository – the repository is public.
+
+---
+
+# Stage 2 – Archives Management System (Google Workspace)
+
+Staff portal: **`archives/staff/`** (linked as "Staff sign-in" in the Archives page footer).
+
+## How it fits together
+
+| Part | What it does |
+|---|---|
+| Website (GitHub Pages) | The main application: public pages + the staff portal. Holds **no secrets**. |
+| Google sign-in | Staff sign in with their **@moe.gov.ki** account. The server checks every request with Google. |
+| Apps Script (`apps-script/*.gs`) | The server: roles, uploads, file access, audit log, settings, sync checks, backups. |
+| Google Drive (Shared Drive) | Stores the scanned files, **private**, never shared by link. |
+| Google Sheet tabs | The database for now: `Archives` (records), `Documents`, `Staff`, `Audit`, `SyncLog`. All data access is in `Db.gs`, so it can move to PostgreSQL later by rewriting only that file. |
+
+**Roles:** *Viewer* (search, preview non-confidential files) · *Archivist* (+ upload, edit records, confidential files, download, print) · *Admin* (+ staff access, audit log, settings, sync, backups).
+
+Drive layout: `KNLA Archives / Records / <Year> / <Island> / <Category> / <RefNo> / <RefNo>_01_<file>.pdf`, plus `_Backups/`.
+
+## One-time setup (Workspace admin + KNLA admin, about 30 minutes)
+
+### A. Shared Drive (Google Drive)
+1. Create a Shared Drive **KNLA Archives**. Add only KNLA archives staff and the account that owns the Apps Script.
+2. Shared Drive settings → turn **off** "Allow people outside moe.gov.ki to access files" and "Allow people who aren't shared drive members to access files".
+3. Open the Shared Drive and copy its ID from the address bar (the part after `/folders/`). This is the **ROOT_FOLDER_ID**.
+
+### B. Google Cloud project + OAuth client (free, no billing needed)
+1. Go to console.cloud.google.com with an moe.gov.ki account → **New project**, e.g. `knla-archives`. Note the **project ID**.
+2. **APIs & Services → OAuth consent screen** → User type **Internal** → app name "KNLA Archives Staff Portal" → support e-mail → Save. (Scopes: just the defaults: email, profile, openid.)
+3. **APIs & Services → Credentials → Create credentials → OAuth client ID** → type **Web application**.
+   - Authorised JavaScript origins: `https://knla-kiribati-png.github.io` (add `https://knla.gov.ki` later if you use a custom domain).
+   - No redirect URIs or client secret are needed.
+4. Copy the **Client ID** (ends in `.apps.googleusercontent.com`). It is public, not a secret.
+
+### C. Apps Script
+1. Open the **KNLA Catalogue** Sheet → Extensions → Apps Script.
+2. Keep `Code.gs`. Add five new script files (➕ → Script) named `Db`, `Staff`, `Drive`, `Admin`, `Membership`, and paste in the matching files from `apps-script/`.
+3. **Project Settings → Script properties** → add:
+   - `OAUTH_CLIENT_ID` = the Client ID from B4
+   - `ALLOWED_DOMAIN` = `moe.gov.ki`
+   - `ADMIN_EMAILS` = `tnabuange@moe.gov.ki` (permanent admins, comma-separated)
+   - `ROOT_FOLDER_ID` = the ID from A3
+   - `GCP_PROJECT_ID` = the project ID from B1
+4. Project Settings → Time zone **Pacific/Tarawa**.
+5. In the editor choose function **setup** → **Run** → approve the permissions (Sheets, Drive, external requests, triggers). This creates the tabs, the Drive folders and the nightly backup + sync check.
+6. **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy.** The URL stays the same, so the public search keeps working.
+
+### D. Website
+1. Edit `assets/config.js` on GitHub → set `GOOGLE_CLIENT_ID` to the Client ID → commit. (`STAFF_API_URL` can stay empty: it uses `API_URL`.)
+2. Open `https://knla-kiribati-png.github.io/knla-website/archives/staff/` → sign in → **Staff access** tab → add each staff member with their role.
+
+## Daily use
+- **Records**: search, filter by island/year/category/access, open a record to see and open its documents. Archivists can create and edit records.
+- **Upload**: choose the reference number (Year/Island/Category fill in from the record), pick one or more files, tick *Confidential* if needed. Identical files are detected and you are asked before storing a duplicate.
+- **Audit log**: every sign-in, search, view, download, print, upload, edit, denial and setting change, with the staff e-mail.
+- **Settings**: connection status, storage by category, sync problems, backups, and the Workspace settings.
+
+## Security notes
+- Drive files are never shared by link. The browser gets file contents only after the server checks the person's role, and each access is logged.
+- A Viewer's preview hides the PDF viewer's download/print buttons, but anything shown on screen can still be photographed or captured. Keep truly sensitive files *Confidential* (Archivists/Admins only).
+- `Documents`, `Staff`, `Audit` and `SyncLog` are never served by the public API (`PUBLIC_TABLES` in `Code.gs` lists only `Catalogue` and `Archives`). Columns starting with `_` are hidden from the public.
+- Limits: files up to 20 MB by default (max 35); Apps Script runs up to 6 minutes per request.
+
+## Online library membership (library/index.html#membership)
+- Public form, no sign-in. Saves to the private **Membership** tab (created by `setup()`), e-mails the applicant their application number and notifies `library@moe.gov.ki` (change with the `LIBRARY_EMAIL` script property).
+- Needs `Membership.gs` added to the Apps Script project with the other files, then **Deploy → new version**.
+- At the counter, staff find the application number in the Membership tab, view the birth certificate, take the fee and fill in `IdentificationNo`, `AmountPaid`, `ReceiptNo_RR`, `PaidDate`, `StaffName` and set `Status` to *Member*.
+- Fees: Adult $5.60, Student/Kid $3.40 a year (change in `MEMBERSHIP_FEES` in `Membership.gs` and on the Library page).
+
+## Coming in Phase 2
+- Google Sheets reports: archival register export, visitor requests, monthly statistics, digitisation progress, by island/year/category.
+- OCR (Google Cloud Document AI) to fill `OcrText`, which the search already includes.
+- Moving the database from Sheet tabs to PostgreSQL (Cloud SQL) by replacing `Db.gs`.
