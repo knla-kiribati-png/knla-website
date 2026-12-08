@@ -16,6 +16,6 @@ window.KNLA_CONFIG = {
   // Leave STAFF_API_URL empty to use the same Apps Script deployment as API_URL.
   STAFF_API_URL: "",
   // Web OAuth client ID from Google Cloud Console (this is public, not a secret).
-  GOOGLE_CLIENT_ID: "",
+  GOOGLE_CLIENT_ID: "454956373909-k460eistucditv8b1sf1p46gdqpc6bjg.apps.googleusercontent.com",
   WORKSPACE_DOMAIN: "moe.gov.ki"
 };
