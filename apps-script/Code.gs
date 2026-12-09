@@ -28,7 +28,7 @@
  *   hidden from the public, so staff can keep internal notes.
  */
 
-const PUBLIC_TABLES = ["Catalogue", "Archives"];
+const PUBLIC_TABLES = ["Catalogue", "Archives", "News"];  // "News" = home page news & announcements
 const CACHE_SECONDS = 300; // 5 minutes – edits in the Sheet show on the site within 5 min
 
 function doGet(e) {
