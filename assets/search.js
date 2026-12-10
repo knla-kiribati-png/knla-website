@@ -88,7 +88,8 @@
         if (bmOnly && !isBookmarked(r[opts.idField])) return false;
         if (!terms.length) return true;
         var hay = opts.searchFields.map(function (k) { return r[k] || ""; }).join(" ").toLowerCase();
-        return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        var compact = hay.replace(/\s+/g, "");   // so "KNA/4(9)" also finds "KNA / 4(9)"
+        return terms.every(function (t) { return hay.indexOf(t) !== -1 || compact.indexOf(t) !== -1; });
       });
 
       count.textContent = hits.length + " of " + records.length + " records";

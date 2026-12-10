@@ -3,153 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Archives – Kiribati National Library and Archives</title>
-  <meta name="description" content="Search the Kiribati National Archives catalogue, access rules, fees and access requests.">
-  <link rel="icon" href="../assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/style.css">
+  <title>Kiribati National Library and Archives</title>
+  <meta name="description" content="Kiribati National Library and Archives – search the library catalogue and national archives, opening hours, membership and access requests.">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
       <div class="brand-row">
-        <img class="logo" src="../assets/moe-logo.png" alt="Ministry of Education, Republic of Kiribati">
-        <a class="brand" href="../">Kiribati National Library and Archives<small>Ministry of Education</small></a>
-        <img class="logo" src="../assets/knla-logo.png" alt="Kiribati National Library and Archives logo">
+        <img class="logo" src="assets/moe-logo.png" alt="Ministry of Education, Republic of Kiribati">
+        <a class="brand" href="./">Kiribati National Library and Archives<small>Ministry of Education</small></a>
+        <img class="logo" src="assets/knla-logo.png" alt="Kiribati National Library and Archives logo">
       </div>
       <nav class="site-nav" aria-label="Main">
-        <a href="../">Home</a>
-        <a href="../library/">Library</a>
-        <a href="./" aria-current="page">Archives</a>
-        <a href="../staff/">Staff</a>
-        <a href="../#contact">Contact</a>
+        <a href="./" aria-current="page">Home</a>
+        <a href="library/">Library</a>
+        <a href="archives/">Archives</a>
+        <a href="staff/">Staff</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <div class="hero small">
+  <div class="hero">
     <div class="wrap">
-      <h1>National Archives</h1>
-      <p>Government records, historical documents, photographs and maps of Kiribati.</p>
+      <h1>Kiribati National Library and Archives</h1>
+      <p>Preserving and sharing the knowledge, history and heritage of Kiribati. Search our collections, plan your visit, and apply for membership or archive access.</p>
     </div>
   </div>
 
-  <nav class="subnav" aria-label="On this page">
-    <div class="wrap">
-      <a href="#search">Archives search</a>
-      <a href="#rules">Access rules &amp; fees</a>
-      <a href="#requests">Access requests</a>
-    </div>
-  </nav>
-
   <main>
-    <!-- ARCHIVES SEARCH + CATALOGUE + METADATA -->
-    <section id="search">
-      <div class="wrap" id="archives-search">
-        <h2>Search the archives</h2>
-        <p class="lead">Search by title, reference number, island, category, creator, series or year. Records marked <em>Restricted</em> need an approved access request before viewing.</p>
-        <div class="search-bar">
-          <input type="search" data-search placeholder="Search title, reference no., island, category, year…" aria-label="Search the archives">
-          <select data-filter aria-label="Filter by series"></select>
+    <section>
+      <div class="wrap">
+        <div class="grid two">
+          <a class="card link" href="library/">
+            <div class="kicker">National Library</div>
+            <h2>Library</h2>
+            <p>Search the library catalogue, read online copies, bookmark items, and find other reading resources.</p>
+            <ul>
+              <li>Catalogue search (OPAC)</li>
+              <li>Opening hours, rules and fees</li>
+              <li>Membership</li>
+              <li>Other resources and partner libraries</li>
+            </ul>
+          </a>
+          <a class="card link" href="archives/">
+            <div class="kicker">National Archives</div>
+            <h2>Archives</h2>
+            <p>Search the archives catalogue and records description, and request access to records.</p>
+            <ul>
+              <li>Archives search and catalogue</li>
+              <li>Access rules and fees</li>
+              <li>Access requests</li>
+            </ul>
+          </a>
         </div>
-        <p class="result-count" data-count></p>
-        <div class="results" data-results></div>
       </div>
     </section>
 
-    <!-- ADMIN: RULES & COSTS -->
-    <section id="rules">
+    <section>
       <div class="wrap">
-        <h2>Access rules and fees</h2>
-        <div class="grid two">
+        <h2>Visit us</h2>
+        <div class="grid visit">
           <div class="card">
-            <h3>Rules for using the archives</h3>
-            <ul>
-              <li><span class="edit">[EDIT]</span> Records are viewed in the reading room only.</li>
-              <li><span class="edit">[EDIT]</span> Bring photo ID on your visit.</li>
-              <li><span class="edit">[EDIT]</span> Pencils only; no pens near original records.</li>
-              <li><span class="edit">[EDIT]</span> Restricted records need written approval.</li>
-            </ul>
+            <h3>Library opening hours</h3>
+            <table class="hours">
+              <tr><th>Monday – Tuesday</th><td>9:00 am – 5:00 pm</td></tr>
+              <tr><th>Wednesday</th><td>9:00 am – 4:00 pm</td></tr>
+              <tr><th>Thursday</th><td>Closed</td></tr>
+              <tr><th>Friday</th><td>9:00 am – 4:00 pm</td></tr>
+              <tr><th>Saturday</th><td>9:30 am – 3:30 pm</td></tr>
+              <tr><th>Sunday &amp; public holidays</th><td>Closed</td></tr>
+            </table>
+            <p class="callout"><strong>Free Saturday reading programme</strong><br>Every Saturday, 10:00 – 11:00 am, run by volunteers (I-Matang). Everyone is welcome – no membership needed.</p>
           </div>
           <div class="card">
-            <h3>Opening hours</h3>
+            <h3>Archives opening hours</h3>
             <table class="hours">
               <tr><th>Monday – Wednesday</th><td>9:00 am – 4:00 pm</td></tr>
               <tr><th>Thursday</th><td>Closed to visitors (microfilm access services)</td></tr>
               <tr><th>Friday</th><td>9:00 am – 12:30 pm (half day)</td></tr>
               <tr><th>Weekends &amp; public holidays</th><td>Closed</td></tr>
             </table>
-            <p>Phone <a href="tel:+68675021338">7502 1338</a> · <a href="mailto:archives@moe.gov.ki">archives@moe.gov.ki</a></p>
           </div>
-        </div>
-        <h3 style="margin-top:24px">Fees</h3>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Service</th><th>Fee (AUD)</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td>Research access – local</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-              <tr><td>Research access – overseas researcher</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-              <tr><td>Digital copy / scan (per page)</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-              <tr><td>Certified copy</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-            </tbody>
-          </table>
+          <div class="card">
+            <h3>Location</h3>
+            <p>Bairiki, Tarawa – close to Bairiki Square.</p>
+            <h3>Postal address</h3>
+            <p>Kiribati National Library &amp; Archives<br>P.O. Box 6<br>Bairiki, Tarawa<br>Kiribati</p>
+          </div>
+          <div class="card" id="contact">
+            <h3>Contact</h3>
+            <table class="hours">
+              <tr><th>Library</th><td><a href="tel:+68675021254">7502 1254</a><br><a href="mailto:library@moe.gov.ki">library@moe.gov.ki</a></td></tr>
+              <tr><th>Archives</th><td><a href="tel:+68675021338">7502 1338</a><br><a href="mailto:archives@moe.gov.ki">archives@moe.gov.ki</a></td></tr>
+              <tr><th>Chief Librarian &amp; Archivist (CLA)</th><td><a href="tel:+68675022582">7502 2582</a></td></tr>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ACCESS REQUEST FORM (stage 3) -->
-    <section id="requests">
+    <section>
       <div class="wrap">
-        <h2>Access requests</h2>
-        <div class="card">
-          <p>To view or copy archive records:</p>
-          <ol>
-            <li>Note the reference numbers of the records you need from the search above.</li>
-            <li>Submit an access request.</li>
-            <li>Pay the access fee.</li>
-            <li>Receive your receipt by email.</li>
-            <li>Receive approval to access the records.</li>
-          </ol>
-          <p class="notice">Online access requests are coming soon. For now, please contact the Archives on <a href="tel:+68675021338">7502 1338</a> or <a href="mailto:archives@moe.gov.ki">archives@moe.gov.ki</a>.</p>
+        <h2>News and notices</h2>
+        <div class="card" id="home-news">
+          <p><strong>Library News and Announcements (December 2026)</strong> – new membership fees and borrowing limits, how to join, borrowing period, overdue fines, and new programmes: STEM corner, audio e-books for kids, media room, computers and internet. <a href="news/">Read the full announcement</a></p>
+          <p><strong>Free Saturday reading programme at the Library</strong> – every Saturday, 10:00 – 11:00 am, run by volunteers (I-Matang). All welcome.</p>
         </div>
       </div>
     </section>
   </main>
+  <script src="assets/config.js"></script>
+  <script src="assets/news.js"></script>
 
   <footer class="site-footer">
     <div class="wrap">
       <span>© Kiribati National Library and Archives, Ministry of Education</span>
-      <span><a href="../">Home</a> · <a href="../library/">Library</a> · <a href="staff/">Staff sign-in</a></span>
+      <span><a href="library/">Library</a> · <a href="archives/">Archives</a> · <a href="staff/">Staff</a></span>
     </div>
   </footer>
-
-  <script src="../assets/config.js"></script>
-  <script src="../assets/search.js"></script>
-  <script>
-    KNLA.initSearch({
-      root: document.getElementById("archives-search"),
-      table: "Archives",
-      fallback: "../data/archives.json",
-      idField: "RefNo",
-      searchFields: ["RefNo", "Title", "Creator", "DateRange", "Year", "Island", "Category", "Series", "Description", "Format"],
-      filterField: "Series",
-      filterLabel: "series",
-      renderItem: function (r, h) {
-        var open = String(r.Access).toLowerCase() === "open";
-        return '<article class="result">' +
-          '<h3>' + h.esc(r.Title) + '</h3>' +
-          '<span class="badge ' + (open ? "ok" : "warn") + '">' + h.esc(r.Access) + '</span>' +
-          '<div class="meta">Ref. ' + h.esc(r.RefNo) + [r.DateRange || r.Year, r.Island, r.Category, r.Format].filter(Boolean).map(function (v) { return " · " + h.esc(v); }).join("") + '</div>' +
-          '<p class="desc">' + h.esc(r.Description) + '</p>' +
-          '<div class="actions">' +
-            '<span class="meta">Creator: ' + h.esc(r.Creator) + '</span>' +
-            '<span class="meta">Series: ' + h.esc(r.Series) + '</span>' +
-            '<span class="meta">Extent: ' + h.esc(r.Extent) + '</span>' +
-          '</div>' +
-        '</article>';
-      }
-    });
-  </script>
 </body>
 </html>

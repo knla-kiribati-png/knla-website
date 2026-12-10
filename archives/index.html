@@ -48,9 +48,9 @@
     <section id="search">
       <div class="wrap" id="archives-search">
         <h2>Search the archives</h2>
-        <p class="lead">Search by title, reference number, creator, series or date. Records marked <em>Restricted</em> need an approved access request before viewing.</p>
+        <p class="lead">Search by title, reference number, island, category, creator, series or year. Records marked <em>Restricted</em> need an approved access request before viewing.</p>
         <div class="search-bar">
-          <input type="search" data-search placeholder="Search title, reference no., creator, year…" aria-label="Search the archives">
+          <input type="search" data-search placeholder="Search title, reference no., island, category, year…" aria-label="Search the archives">
           <select data-filter aria-label="Filter by series"></select>
         </div>
         <p class="result-count" data-count></p>
@@ -66,10 +66,10 @@
           <div class="card">
             <h3>Rules for using the archives</h3>
             <ul>
-              <li><span class="edit">[EDIT]</span> Records are viewed in the reading room only.</li>
-              <li><span class="edit">[EDIT]</span> Bring photo ID on your visit.</li>
-              <li><span class="edit">[EDIT]</span> Pencils only; no pens near original records.</li>
-              <li><span class="edit">[EDIT]</span> Restricted records need written approval.</li>
+              <li>Records are viewed in the reading room only.</li>
+              <li>Bring photo ID on your visit.</li>
+              <li>Pencils only; no pens near original records.</li>
+              <li>Restricted records need written approval.</li>
             </ul>
           </div>
           <div class="card">
@@ -84,17 +84,7 @@
           </div>
         </div>
         <h3 style="margin-top:24px">Fees</h3>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Service</th><th>Fee (AUD)</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td>Research access – local</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-              <tr><td>Research access – overseas researcher</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-              <tr><td>Digital copy / scan (per page)</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-              <tr><td>Certified copy</td><td><span class="edit">[EDIT]</span></td><td></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <p>For research access, copies and other fees, please contact the Archives on <a href="tel:+68675021338">7502 1338</a> or <a href="mailto:archives@moe.gov.ki">archives@moe.gov.ki</a>.</p>
       </div>
     </section>
 
@@ -132,7 +122,7 @@
       table: "Archives",
       fallback: "../data/archives.json",
       idField: "RefNo",
-      searchFields: ["RefNo", "Title", "Creator", "DateRange", "Series", "Description", "Format"],
+      searchFields: ["RefNo", "Title", "Creator", "DateRange", "Year", "Island", "Category", "Series", "Description", "Format"],
       filterField: "Series",
       filterLabel: "series",
       renderItem: function (r, h) {
@@ -140,7 +130,7 @@
         return '<article class="result">' +
           '<h3>' + h.esc(r.Title) + '</h3>' +
           '<span class="badge ' + (open ? "ok" : "warn") + '">' + h.esc(r.Access) + '</span>' +
-          '<div class="meta">Ref. ' + h.esc(r.RefNo) + " · " + h.esc(r.DateRange) + " · " + h.esc(r.Format) + '</div>' +
+          '<div class="meta">Ref. ' + h.esc(r.RefNo) + [r.DateRange || r.Year, r.Island, r.Category, r.Format].filter(Boolean).map(function (v) { return " · " + h.esc(v); }).join("") + '</div>' +
           '<p class="desc">' + h.esc(r.Description) + '</p>' +
           '<div class="actions">' +
             '<span class="meta">Creator: ' + h.esc(r.Creator) + '</span>' +
