@@ -28,12 +28,51 @@
     </div>
   </header>
 
-  <div class="hero">
+  <div class="hero hero-home" id="hero-home">
+    <div class="hero-photo" role="img" aria-label="I-Kiribati students reading and studying in the library"></div>
     <div class="wrap">
-      <h1>Kiribati National Library and Archives</h1>
-      <p>Preserving and sharing the knowledge, history and heritage of Kiribati. Search our collections, plan your visit, and apply for membership or archive access.</p>
+      <div class="hero-text">
+        <h1>Kiribati National Library and Archives</h1>
+        <p>Preserving and sharing the knowledge, history and heritage of Kiribati. Search our collections, plan your visit, and apply for membership or archive access.</p>
+        <span class="hero-swoosh" aria-hidden="true"></span>
+      </div>
     </div>
+    <svg class="hero-waves" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70 C 240 20, 420 120, 720 80 S 1200 30, 1440 70 L1440 140 L0 140 Z" fill="#1a9aa8" opacity=".55"/>
+      <path d="M0 95 C 260 55, 470 140, 760 105 S 1220 70, 1440 100 L1440 140 L0 140 Z" fill="#7fd3df" opacity=".6"/>
+      <path d="M0 118 C 300 92, 520 150, 800 124 S 1250 104, 1440 122 L1440 140 L0 140 Z" fill="#f6f7f9"/>
+    </svg>
+    <svg class="hero-hibiscus" viewBox="0 0 120 120" aria-hidden="true">
+      <g transform="translate(60 60)">
+        <path d="M-8 6 C -40 34, -58 4, -46 -14 C -36 -26, -16 -18, -4 -4 Z" fill="#2f8f4e"/>
+        <path d="M10 10 C 30 46, 62 34, 56 12 C 50 -2, 28 0, 12 6 Z" fill="#3aa45b"/>
+        <g fill="#e2343b">
+          <ellipse rx="17" ry="26" transform="rotate(0) translate(0 -22)"/>
+          <ellipse rx="17" ry="26" transform="rotate(72) translate(0 -22)"/>
+          <ellipse rx="17" ry="26" transform="rotate(144) translate(0 -22)"/>
+          <ellipse rx="17" ry="26" transform="rotate(216) translate(0 -22)"/>
+          <ellipse rx="17" ry="26" transform="rotate(288) translate(0 -22)"/>
+        </g>
+        <circle r="9" fill="#b51f2a"/>
+        <path d="M0 0 L22 -26" stroke="#f2b544" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="23" cy="-28" r="3.5" fill="#f2b544"/>
+      </g>
+    </svg>
+    <svg class="hero-canoe" viewBox="0 0 120 110" aria-hidden="true">
+      <path d="M58 6 L58 78 L18 78 Z" fill="#ffffff"/>
+      <path d="M63 18 L63 78 L96 78 Z" fill="#ffffff" opacity=".85"/>
+      <path d="M8 84 Q60 98 112 84 L104 94 Q60 104 16 94 Z" fill="#ffffff"/>
+      <path d="M60 4 L60 86" stroke="#ffffff" stroke-width="2"/>
+    </svg>
   </div>
+  <script>
+    // Show the library photo once it has loaded (keeps the page fast and avoids a broken image).
+    (function () {
+      var img = new Image();
+      img.onload = function () { document.getElementById("hero-home").classList.add("has-photo"); };
+      img.src = "assets/hero-library.jpg";
+    })();
+  </script>
 
   <main>
     <section>
