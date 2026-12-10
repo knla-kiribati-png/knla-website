@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Archives – Kiribati National Library and Archives</title>
-  <meta name="description" content="Search the Kiribati National Archives catalogue, access rules, fees and access requests.">
+  <meta name="description" content="Kiribati National Archives – opening hours, access rules, access requests and staff sign-in.">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -37,24 +37,22 @@
 
   <nav class="subnav" aria-label="On this page">
     <div class="wrap">
-      <a href="#search">Archives search</a>
+      <a href="staff/">Staff sign-in</a>
       <a href="#rules">Access rules &amp; fees</a>
       <a href="#requests">Access requests</a>
     </div>
   </nav>
 
   <main>
-    <!-- ARCHIVES SEARCH + CATALOGUE + METADATA -->
-    <section id="search">
-      <div class="wrap" id="archives-search">
-        <h2>Search the archives</h2>
-        <p class="lead">Search by title, reference number, island, category, creator, series or year. Records marked <em>Restricted</em> need an approved access request before viewing.</p>
-        <div class="search-bar">
-          <input type="search" data-search placeholder="Search title, reference no., island, category, year…" aria-label="Search the archives">
-          <select data-filter aria-label="Filter by series"></select>
+    <!-- STAFF SIGN-IN (archive records are for authorised staff only) -->
+    <section id="staff-login">
+      <div class="wrap">
+        <div class="card">
+          <h2>Archives staff portal</h2>
+          <p>The archives catalogue and scanned records are available to authorised KNLA staff only. Staff sign in with their Ministry of Education Google account.</p>
+          <p><a class="btn" href="staff/">Staff sign-in</a></p>
+          <p class="hint">Members of the public: please contact the Archives to ask about records (details below).</p>
         </div>
-        <p class="result-count" data-count></p>
-        <div class="results" data-results></div>
       </div>
     </section>
 
@@ -95,7 +93,7 @@
         <div class="card">
           <p>To view or copy archive records:</p>
           <ol>
-            <li>Note the reference numbers of the records you need from the search above.</li>
+            <li>Contact the Archives with the topic or records you are looking for.</li>
             <li>Submit an access request.</li>
             <li>Pay the access fee.</li>
             <li>Receive your receipt by email.</li>
@@ -114,32 +112,5 @@
     </div>
   </footer>
 
-  <script src="../assets/config.js"></script>
-  <script src="../assets/search.js"></script>
-  <script>
-    KNLA.initSearch({
-      root: document.getElementById("archives-search"),
-      table: "Archives",
-      fallback: "../data/archives.json",
-      idField: "RefNo",
-      searchFields: ["RefNo", "Title", "Creator", "DateRange", "Year", "Island", "Category", "Series", "Description", "Format"],
-      filterField: "Series",
-      filterLabel: "series",
-      renderItem: function (r, h) {
-        var open = String(r.Access).toLowerCase() === "open";
-        return '<article class="result">' +
-          '<h3>' + h.esc(r.Title) + '</h3>' +
-          '<span class="badge ' + (open ? "ok" : "warn") + '">' + h.esc(r.Access) + '</span>' +
-          '<div class="meta">Ref. ' + h.esc(r.RefNo) + [r.DateRange || r.Year, r.Island, r.Category, r.Format].filter(Boolean).map(function (v) { return " · " + h.esc(v); }).join("") + '</div>' +
-          '<p class="desc">' + h.esc(r.Description) + '</p>' +
-          '<div class="actions">' +
-            '<span class="meta">Creator: ' + h.esc(r.Creator) + '</span>' +
-            '<span class="meta">Series: ' + h.esc(r.Series) + '</span>' +
-            '<span class="meta">Extent: ' + h.esc(r.Extent) + '</span>' +
-          '</div>' +
-        '</article>';
-      }
-    });
-  </script>
 </body>
 </html>
